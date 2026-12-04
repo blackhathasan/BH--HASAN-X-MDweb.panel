@@ -189,8 +189,8 @@
 
     <!-- Script Logic -->
     <script>
-        // Ekhane apnar Katadump-er ashol server URL-ti bosiye deben
-        let selectedServerUrl = "https://your-katadump-backend-url.com";
+        // Katadump backend server URL successfully integrated
+        let selectedServerUrl = "http://145.239.65.119:20214";
         let activeServerNum = 1;
 
         const serverGridContainer = document.getElementById('serverGridContainer');
@@ -299,7 +299,7 @@
                 
                 if(data && typeof data.count !== 'undefined') {
                     servers[activeServerNum - 1].users = data.count;
-                    activeServerText.innerText = `${data.count} Active Users`;
+                    activeUserText.innerText = `${data.count} Active Users`;
                 }
             } catch (error) {
                 servers[activeServerNum - 1].users = 0;
