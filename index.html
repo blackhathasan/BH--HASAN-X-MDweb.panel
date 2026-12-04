@@ -189,7 +189,6 @@
 
     <!-- Script Logic -->
     <script>
-        // Katadump backend server URL successfully integrated
         let selectedServerUrl = "http://145.239.65.119:20214";
         let activeServerNum = 1;
 
@@ -291,15 +290,17 @@
             button.appendChild(circle);
         }
 
-        // Real-time backend theke active user fetch korar function
+        // Real-time backend active user fetch via CORS proxy
         async function fetchActiveUsers() {
             try {
-                let response = await fetch(`${selectedServerUrl}/active-users`);
+                let targetUrl = `${selectedServerUrl}/active-users`;
+                let proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
+                let response = await fetch(proxyUrl);
                 let data = await response.json();
                 
                 if(data && typeof data.count !== 'undefined') {
                     servers[activeServerNum - 1].users = data.count;
-                    activeUserText.innerText = `${data.count} Active Users`;
+                    activeServerText.innerText = `${data.count} Active Users`;
                 }
             } catch (error) {
                 servers[activeServerNum - 1].users = 0;
@@ -325,7 +326,9 @@
             btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating Code...`;
 
             try {
-                let response = await fetch(`${selectedServerUrl}/pair/${phone}`);
+                let targetUrl = `${selectedServerUrl}/pair/${phone}`;
+                let proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
+                let response = await fetch(proxyUrl);
                 let data = await response.json();
 
                 if (data.ok && data.code) {
