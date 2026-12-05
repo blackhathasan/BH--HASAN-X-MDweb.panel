@@ -203,7 +203,6 @@
             servers.push({ id: i, name: `Server ${i}`, users: 0, url: selectedServerUrl });
         }
 
-        // Set initial active users text for Server 1
         activeServerText.innerText = `${servers[0].users} Active Users`;
 
         function renderServerGrid(filter = '') {
@@ -257,7 +256,6 @@
             alert("Cyber Neon Theme is fully active!");
         }
 
-        // Copy Code Functionality
         function copyCode() {
             const codeText = document.getElementById('codeDisplay').innerText;
             const copyBtnText = document.getElementById('copyBtnText');
@@ -272,7 +270,6 @@
             });
         }
 
-        // Tap Ripple Effect
         function createRipple(event) {
             const button = event.currentTarget;
             const circle = document.createElement("span");
@@ -290,7 +287,6 @@
             button.appendChild(circle);
         }
 
-        // Real-time backend active user fetch via CORS proxy
         async function fetchActiveUsers() {
             try {
                 let targetUrl = `${selectedServerUrl}/active-users`;
@@ -308,7 +304,6 @@
             }
         }
 
-        // Proti 5 second por por automatic live user count check korbe
         setInterval(fetchActiveUsers, 5000);
 
         async function getPairingCode(event) {
