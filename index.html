@@ -11,8 +11,6 @@
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    /* ==================== THEME: BLUE DARK (DEFAULT) ==================== */
     :root, body.theme-dark {
       --bg-body: #000000;
       --bg-card: rgba(15, 15, 20, 0.95);
@@ -47,8 +45,6 @@
       --active-dot: #00d4aa;
       --verified: #1d9bf0;
     }
-
-    /* ==================== THEME: ORIGINAL PURPLE ==================== */
     body.theme-original {
       --bg-body: #0a0a0f;
       --bg-card: rgba(20, 20, 30, 0.75);
@@ -83,43 +79,6 @@
       --active-dot: #00d4aa;
       --verified: #1d9bf0;
     }
-
-    /* ==================== THEME: LIGHT ==================== */
-    body.theme-light {
-      --bg-body: #eef1f7;
-      --bg-card: rgba(255, 255, 255, 0.95);
-      --bg-card-border: rgba(15, 23, 42, 0.08);
-      --bg-input: rgba(15, 23, 42, 0.035);
-      --bg-input-focus: rgba(102, 126, 234, 0.07);
-      --bg-server-info: rgba(102, 126, 234, 0.08);
-      --bg-server-info-border: rgba(102, 126, 234, 0.28);
-      --bg-server-option: rgba(15, 23, 42, 0.03);
-      --bg-server-option-border: rgba(15, 23, 42, 0.08);
-      --bg-server-selection: rgba(255, 255, 255, 0.98);
-      --bg-code-box: rgba(15, 23, 42, 0.035);
-      --bg-code-box-border: rgba(15, 23, 42, 0.1);
-      --bg-copy-btn: rgba(15, 23, 42, 0.05);
-      --bg-copy-btn-border: rgba(15, 23, 42, 0.1);
-      --bg-faq: rgba(15, 23, 42, 0.025);
-      --bg-faq-border: rgba(15, 23, 42, 0.06);
-      --text-primary: #0f172a;
-      --text-secondary: rgba(15, 23, 42, 0.85);
-      --text-muted: rgba(15, 23, 42, 0.62);
-      --text-dim: rgba(15, 23, 42, 0.5);
-      --text-faint: rgba(15, 23, 42, 0.42);
-      --accent-1: #667eea;
-      --accent-2: #764ba2;
-      --accent-success: #059669;
-      --input-border: rgba(15, 23, 42, 0.1);
-      --card-shadow: 0 10px 40px rgba(102, 126, 234, 0.12), 0 2px 8px rgba(15, 23, 42, 0.04);
-      --footer-border: rgba(15, 23, 42, 0.08);
-      --orb-opacity: 0.2;
-      --navbar-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --code-color: #059669;
-      --active-dot: #10b981;
-      --verified: #1d9bf0;
-    }
-
     body {
       font-family: 'Poppins', sans-serif;
       background: var(--bg-body);
@@ -127,9 +86,7 @@
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
-      transition: background 0.3s ease, color 0.3s ease;
     }
-
     .bg-gradient {
       position: fixed; width: 100%; height: 100%;
       background: radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.15) 0%, transparent 60%),
@@ -137,550 +94,96 @@
                   var(--bg-body);
       z-index: 0;
     }
-
-    .glow-orb {
-      position: fixed; width: 550px; height: 550px; border-radius: 50%;
-      filter: blur(70px); opacity: var(--orb-opacity); z-index: 1; pointer-events: none;
-    }
-    .orb-1 { top: -200px; left: -200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-    .orb-2 { bottom: -200px; right: -200px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-
-    /* NAVBAR */
-    .navbar {
-      position: fixed; top: 0; left: 0; width: 100%; height: 72px;
-      background: var(--bg-card); backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--bg-card-border);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 24px; z-index: 1000; box-shadow: var(--navbar-shadow);
-    }
-
-    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-
-    .nav-brand-logo {
-      width: 42px; height: 42px; border-radius: 12px;
-      overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    .nav-brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-
-    .nav-brand-text { display: flex; flex-direction: column; justify-content: center; }
-    .nav-brand-title {
-      display: flex; align-items: center; gap: 6px; font-weight: 700;
-      font-size: 16.5px; color: var(--text-primary); line-height: 1.2;
-    }
-    .verified-tick { color: var(--verified); font-size: 13.5px; filter: drop-shadow(0 0 6px rgba(29, 155, 240, 0.4)); }
-    .nav-brand-tagline { font-size: 10.5px; font-weight: 500; color: var(--text-muted); margin-top: 3px; letter-spacing: 0.3px; }
-
-    .nav-actions { display: flex; align-items: center; gap: 10px; position: relative; z-index: 10; }
-
-    .nav-icon-btn {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: var(--bg-input); border: 1px solid var(--input-border);
-      color: var(--text-primary); display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 15px; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .nav-icon-btn:hover { background: var(--accent-1); color: #fff; border-color: var(--accent-1); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); }
-
-    /* THEME DROPDOWN */
-    .theme-dropdown {
-      position: absolute; top: 54px; right: 0; background: var(--bg-card);
-      backdrop-filter: blur(25px); border: 1px solid var(--bg-card-border);
-      border-radius: 16px; padding: 8px; min-width: 180px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3); z-index: 1200;
-      opacity: 0; transform: translateY(-10px) scale(0.95); pointer-events: none;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .theme-dropdown.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-    .theme-dropdown-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-faint); font-weight: 600; padding: 8px 12px 6px; }
-    .theme-option {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 500;
-      color: var(--text-secondary); transition: 0.2s; border: 1px solid transparent;
-    }
-    .theme-option:hover { background: var(--bg-input-focus); color: var(--text-primary); }
-    .theme-option.active { background: rgba(102, 126, 234, 0.15); border-color: rgba(102, 126, 234, 0.35); color: var(--accent-1); font-weight: 600; }
-    .theme-option-left { display: flex; align-items: center; gap: 10px; }
-    .theme-check { font-size: 12px; color: var(--accent-1); opacity: 0; }
-    .theme-option.active .theme-check { opacity: 1; }
-
-    /* CONTAINER */
     .container {
       position: relative; z-index: 10; min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      display: flex; flex-direction: column; align-items: center;
       padding: 104px 20px 50px 20px; gap: 24px; max-width: 520px; margin: 0 auto;
     }
-
     .card {
       width: 100%; background: var(--bg-card);
       backdrop-filter: blur(20px); border: 1px solid var(--bg-card-border);
       border-radius: 28px; padding: 34px 28px; box-shadow: var(--card-shadow);
-      position: relative; overflow: hidden; animation: slideIn 0.5s ease;
     }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-    .card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
-      background: linear-gradient(90deg, transparent, #667eea, #764ba2, #667eea, transparent);
-      background-size: 200% 100%; animation: shimmer 4s linear infinite;
-    }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
     .header { text-align: center; margin-bottom: 20px; }
-    .logo-container { width: 84px; height: 84px; margin: 0 auto 16px; position: relative; }
-    .logo-ring {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      border: 3px solid transparent; border-top-color: #667eea; border-right-color: #764ba2;
-      border-radius: 50%; animation: spin 3s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .logo {
-      width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
-      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); border: 2px solid rgba(255, 255, 255, 0.2);
-    }
-    .logo img { width: 100%; height: 100%; object-fit: cover; }
-
     .title {
       font-size: 25px; font-weight: 700; margin-bottom: 5px;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      letter-spacing: -0.3px;
     }
-    .subtitle { font-size: 13px; color: var(--text-muted); font-weight: 400; }
-
-    .server-info {
-      background: var(--bg-server-info); border: 1px solid var(--bg-server-info-border);
-      border-radius: 16px; padding: 16px; margin-bottom: 18px;
-      display: flex; align-items: center; justify-content: space-between;
-      box-shadow: inset 0 2px 8px rgba(102, 126, 234, 0.05);
-    }
-    .server-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .server-status { font-size: 12px; color: var(--active-dot); font-family: monospace; font-weight: 500; margin-top: 3px; display: flex; align-items: center; gap: 6px; }
-    .server-status::before { content: ''; width: 6px; height: 6px; background: var(--active-dot); border-radius: 50%; box-shadow: 0 0 8px var(--active-dot); }
-    .server-select-btn {
-      background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none;
-      padding: 9px 18px; border-radius: 12px; font-size: 12px; font-weight: 600; cursor: pointer;
-      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.35); transition: 0.25s;
-    }
-    .server-select-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5); }
-
-    /* Server Grid Modal */
-    .server-grid-modal {
-      background: var(--bg-server-selection); border: 1px solid var(--bg-card-border);
-      border-radius: 16px; padding: 14px; margin-bottom: 18px; max-height: 220px; overflow-y: auto;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-    }
-    .server-search-input {
-      width: 100%; background: var(--bg-input); border: 1px solid var(--input-border);
-      padding: 10px 14px; border-radius: 10px; color: var(--text-primary); font-size: 12px;
-      margin-bottom: 10px; outline: none; transition: 0.2s;
-    }
-    .server-search-input:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15); }
-    .server-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .server-option {
-      background: var(--bg-server-option); border: 1px solid var(--bg-server-option-border);
-      padding: 8px; border-radius: 9px; text-align: center; font-size: 11px;
-      color: var(--text-secondary); cursor: pointer; transition: 0.2s; font-weight: 500;
-    }
-    .server-option:hover, .server-option.selected {
-      background: rgba(102, 126, 234, 0.2); border-color: #667eea; color: #fff; transform: scale(1.02);
-    }
-
-    /* Instructions Box */
-    .instructions-box {
-      background: var(--bg-faq); border: 1px solid var(--bg-faq-border);
-      border-radius: 16px; padding: 14px 16px; margin-bottom: 18px;
-    }
-    .instructions-header {
-      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
-      font-size: 12px; font-weight: 600; color: var(--text-secondary);
-    }
-    .instructions-content {
-      margin-top: 10px; font-size: 11.5px; color: var(--text-muted); line-height: 1.6;
-      border-top: 1px solid var(--bg-faq-border); padding-top: 10px;
-    }
-    .instructions-content ol { padding-left: 16px; }
-    .instructions-content li { margin-bottom: 4px; }
-
-    /* Input Group */
+    .subtitle { font-size: 13px; color: var(--text-muted); }
     .input-group { margin-bottom: 20px; }
-    .input-label { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .input-label { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px; }
     .phone-input-wrapper {
       display: flex; align-items: center; background: var(--bg-input);
       border: 1px solid var(--input-border); border-radius: 14px; padding: 4px 14px;
-      transition: 0.25s;
     }
-    .phone-input-wrapper:focus-within { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15); }
     .phone-prefix { color: var(--text-muted); font-size: 15px; font-family: monospace; margin-right: 6px; font-weight: 600; }
     .phone-input {
       width: 100%; background: transparent; border: none; color: var(--text-primary);
       font-size: 15px; font-family: monospace; padding: 10px 0; outline: none;
     }
-    .phone-hint { font-size: 10.5px; color: var(--text-dim); margin-top: 6px; }
-
-    /* Generate Button */
     .generate-btn {
       width: 100%; background: linear-gradient(135deg, #667eea, #764ba2); color: white;
       border: none; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 600;
-      cursor: pointer; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); transition: 0.25s;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .generate-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6); }
-    .generate-btn:active { transform: scale(0.98); }
-
-    /* Result Box */
     .result-box {
       background: var(--bg-code-box); border: 1px solid var(--bg-code-box-border);
       border-radius: 16px; padding: 16px; margin-top: 20px; text-align: center;
-      box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
     }
-    .result-title { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
     .code-display {
       font-size: 24px; font-family: monospace; font-weight: 700; color: var(--code-color);
       letter-spacing: 3px; background: var(--bg-input); padding: 12px; border-radius: 10px;
-      border: 1px solid var(--input-border); margin-bottom: 12px; user-select: all;
-      text-shadow: 0 0 10px rgba(0, 212, 170, 0.3);
+      margin-bottom: 12px; user-select: all;
     }
     .copy-btn {
       width: 100%; background: var(--bg-copy-btn); border: 1px solid var(--bg-copy-btn-border);
       color: var(--text-primary); padding: 11px; border-radius: 11px; font-size: 12px; font-weight: 600;
-      cursor: pointer; transition: 0.25s; display: flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer;
     }
-    .copy-btn:hover { background: rgba(102, 126, 234, 0.2); border-color: #667eea; color: #667eea; transform: translateY(-1px); }
-
-    /* Social Links */
-    .social-section {
-      width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    }
-    .social-btn {
-      background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--bg-card-border);
-      padding: 13px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
-      gap: 8px; color: var(--text-secondary); text-decoration: none; font-size: 12px; font-weight: 600;
-      transition: 0.25s; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-    .social-btn:hover { transform: translateY(-2px); border-color: #667eea; color: #667eea; box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2); }
-
-    /* EXTRA LONG SECTIONS FOR BEAUTIFUL SCROLLING */
-    .info-card {
-      width: 100%; background: var(--bg-card); backdrop-filter: blur(16px);
-      border: 1px solid var(--bg-card-border); border-radius: 24px; padding: 24px;
-      box-shadow: var(--card-shadow);
-    }
-    .info-title {
-      font-size: 14px; font-weight: 700; color: var(--accent-1); text-transform: uppercase;
-      letter-spacing: 0.8px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
-    }
-    .info-desc { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
-    
-    .features-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%;
-    }
-    .feature-box {
-      background: var(--bg-faq); border: 1px solid var(--bg-faq-border);
-      border-radius: 18px; padding: 16px; text-align: center; transition: 0.25s;
-    }
-    .feature-box:hover { border-color: var(--accent-1); transform: translateY(-2px); }
-    .feature-box i { font-size: 20px; color: var(--accent-1); margin-bottom: 8px; }
-    .feature-box h4 { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
-    .feature-box p { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; }
-
-    /* Footer */
-    .footer { text-align: center; font-size: 11.5px; color: var(--text-dim); margin-top: 10px; padding-bottom: 20px; }
-    .footer span { color: #667eea; font-weight: 600; }
-
     .hidden { display: none !important; }
   </style>
 </head>
 <body class="theme-original">
-
   <div class="bg-gradient"></div>
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
-
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <a href="#" class="nav-brand" onclick="playTapSound()">
-      <div class="nav-brand-logo">
-        <img src="https://res.cloudinary.com/dqqyvozdw/image/upload/v1796407933/nrx2w8sedb27vl1byd8y.png" alt="BH-HASAN Logo">
-      </div>
-      <div class="nav-brand-text">
-        <span class="nav-brand-title">BH-HASAN X-MD <i class="fa-solid fa-circle-check verified-tick"></i></span>
-        <span class="nav-brand-tagline">AI Assistant & Cloud Gateway</span>
-      </div>
-    </a>
-    <div class="nav-actions">
-      <button class="nav-icon-btn" onclick="playTapSound(); toggleThemeDropdown()"><i class="fa-solid fa-palette"></i></button>
-      
-      <!-- Theme Dropdown -->
-      <div id="themeDropdown" class="theme-dropdown">
-        <div class="theme-dropdown-title">Select Theme</div>
-        <div class="theme-option active" onclick="playTapSound(); setTheme('theme-original')">
-          <div class="theme-option-left"><i class="fa-solid fa-moon text-purple-400"></i> Original Dark</div>
-          <i class="fa-solid fa-check theme-check"></i>
-        </div>
-        <div class="theme-option" onclick="playTapSound(); setTheme('theme-dark')">
-          <div class="theme-option-left"><i class="fa-solid fa-circle text-blue-500"></i> Blue Dark</div>
-          <i class="fa-solid fa-check theme-check"></i>
-        </div>
-        <div class="theme-option" onclick="playTapSound(); setTheme('theme-light')">
-          <div class="theme-option-left"><i class="fa-solid fa-sun text-amber-500"></i> Light Mode</div>
-          <i class="fa-solid fa-check theme-check"></i>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN CONTAINER -->
   <div class="container">
-    
-    <!-- Main Pairing Card -->
     <div class="card">
       <div class="header">
-        <div class="logo-container">
-          <div class="logo-ring"></div>
-          <div class="logo">
-            <img src="https://res.cloudinary.com/dqqyvozdw/image/upload/v1796407933/nrx2w8sedb27vl1byd8y.png" alt="Logo">
-          </div>
-        </div>
         <h1 class="title">Generate Pairing Code</h1>
-        <p class="subtitle">Select a high-speed server from 200+ nodes & connect instantly.</p>
+        <p class="subtitle">Enter your WhatsApp number to get pairing code.</p>
       </div>
 
-      <!-- Server Selector -->
-      <div class="server-info">
-        <div>
-          <span class="server-label">Gateway Server</span>
-          <span class="server-status" id="activeServerText">0 Active Users</span>
-        </div>
-        <button class="server-select-btn" onclick="playTapSound(); toggleServerModal()" id="serverBtnText">Server 1</button>
-      </div>
-
-      <!-- Server Grid Modal -->
-      <div id="serverGridModal" class="server-grid-modal hidden">
-        <input type="text" id="serverSearch" class="server-search-input" placeholder="Search Server #1 to #200...">
-        <div class="server-grid" id="serverGridContainer"></div>
-      </div>
-
-      <!-- Instructions Toggle -->
-      <div class="instructions-box">
-        <div class="instructions-header" onclick="playTapSound(); toggleInstructions()">
-          <span><i class="fa-solid fa-circle-info mr-1.5 text-blue-400"></i> Show Pairing Instructions</span>
-          <i class="fa-solid fa-chevron-down" id="instructionArrow"></i>
-        </div>
-        <div id="instructionContent" class="instructions-content hidden">
-          <p><strong>Manual Pairing Steps:</strong></p>
-          <ol>
-            <li>Open WhatsApp on your mobile phone.</li>
-            <li>Tap Menu (Android) or Settings (iPhone) > Linked Devices.</li>
-            <li>Tap <strong>Link a Device</strong> > <strong>Link with phone number instead</strong>.</li>
-            <li>Input your generated 8-digit pairing code.</li>
-          </ol>
-        </div>
-      </div>
-
-      <!-- Phone Input -->
       <div class="input-group">
         <label class="input-label">WhatsApp Number</label>
         <div class="phone-input-wrapper">
           <span class="phone-prefix">+</span>
           <input type="tel" id="phoneNumber" class="phone-input" placeholder="88017XXXXXXXX">
         </div>
-        <div class="phone-hint">Include country code without '+' sign, spaces, or hyphens.</div>
       </div>
 
-      <!-- Generate Button -->
-      <button class="generate-btn" onclick="playTapSound(); getPairingCode()" id="submitBtn">
+      <button class="generate-btn" onclick="getPairingCode()" id="submitBtn">
         <i class="fa-solid fa-key"></i> Generate Pair Code
       </button>
 
-      <!-- Result Box -->
       <div id="resultBox" class="result-box hidden">
-        <div class="result-title">Your 8-Digit Pairing Code</div>
         <div class="code-display" id="codeDisplay">--------</div>
-        <button class="copy-btn" onclick="playTapSound(); copyCode()" id="copyBtnText">
+        <button class="copy-btn" onclick="copyCode()" id="copyBtnText">
           <i class="fa-solid fa-copy"></i> Copy Code
         </button>
       </div>
     </div>
-
-    <!-- Social Links -->
-    <div class="social-section">
-      <a href="https://whatsapp.com/channel/0029VbENCKa23n3gJl5tPQ0T" target="_blank" onclick="playTapSound()" class="social-btn">
-        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> WhatsApp Channel
-      </a>
-      <a href="https://t.me/+LzMdDE-wdx9lMWI1" target="_blank" onclick="playTapSound()" class="social-btn">
-        <i class="fa-brands fa-telegram text-sky-400 text-base"></i> Telegram Channel
-      </a>
-    </div>
-
-    <!-- Extra Long Section: Features Grid -->
-    <div class="features-grid">
-      <div class="feature-box">
-        <i class="fa-solid fa-bolt"></i>
-        <h4>Instant Speed</h4>
-        <p>Ultra-fast node routing with 99.9% uptime guaranteed.</p>
-      </div>
-      <div class="feature-box">
-        <i class="fa-solid fa-shield-halved"></i>
-        <h4>Secure & Safe</h4>
-        <p>End-to-end encrypted multi-device pairing session.</p>
-      </div>
-    </div>
-
-    <!-- Extra Long Section: About Platform -->
-    <div class="info-card">
-      <div class="info-title"><i class="fa-solid fa-microchip"></i> About BH-HASAN X-MD</div>
-      <p class="info-desc">
-        BH-HASAN X-MD is an advanced, high-performance multi-server WhatsApp automation bot framework designed for developers and community owners. Leveraging robust cloud gateways and automated local SQLite sessions, it offers seamless pairing without manual QR code scans.
-      </p>
-    </div>
-
-    <!-- Extra Long Section: FAQ -->
-    <div class="info-card">
-      <div class="info-title"><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions</div>
-      <p class="info-desc" style="margin-bottom: 8px;"><strong>1. Is this pairing method safe for my WhatsApp account?</strong><br>Yes, it utilizes official WhatsApp Multi-Device phone pairing protocols securely.</p>
-      <p class="info-desc"><strong>2. What should I do if the pairing code expires?</strong><br>Simply re-enter your phone number and click generate again to get a fresh 8-digit code.</p>
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <p>&copy; 2026 <span>BH-HASAN X-MD</span>. All rights reserved.</p>
-    </footer>
-
   </div>
 
   <script>
-    // Ultra-Fast Optimized Web Audio Tap Sound Effect (No Lag, plays instantly on every tap)
-    let audioCtx = null;
-    function playTapSound() {
-      try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.04);
-        
-        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-        
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.04);
-      } catch (e) {
-        // Fallback silently if audio context is restricted
-      }
-    }
-
-    // Fixed Backend Server URL with fallback proxies for seamless Vercel HTTPS -> Katabump HTTP communication
-    let selectedServerUrl = "http://145.239.65.119:20214";
-    let activeServerNum = 1;
-
-    const serverGridContainer = document.getElementById('serverGridContainer');
-    const activeServerText = document.getElementById('activeServerText');
-    const serverBtnText = document.getElementById('serverBtnText');
-    const serverGridModal = document.getElementById('serverGridModal');
-    const serverSearch = document.getElementById('serverSearch');
-
-    let servers = [];
-    for (let i = 1; i <= 200; i++) {
-      servers.push({ id: i, name: `Server ${i}`, users: 0 });
-    }
-
-    activeServerText.innerText = `${servers[0].users} Active Users`;
-
-    function renderServerGrid(filter = '') {
-      serverGridContainer.innerHTML = '';
-      let filtered = servers.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()));
-
-      filtered.forEach(server => {
-        let btn = document.createElement('button');
-        let isSelected = (server.id === activeServerNum);
-        btn.className = `server-option ${isSelected ? 'selected' : ''}`;
-        btn.innerText = server.name;
-
-        btn.onclick = () => {
-          playTapSound();
-          activeServerNum = server.id;
-          serverBtnText.innerText = `Server ${server.id}`;
-          activeServerText.innerText = `${server.users} Active Users`;
-          serverGridModal.classList.add('hidden');
-          renderServerGrid(serverSearch.value);
-        };
-        serverGridContainer.appendChild(btn);
-      });
-    }
-
-    renderServerGrid();
-
-    serverSearch.oninput = (e) => {
-      renderServerGrid(e.target.value);
-    };
-
-    function toggleServerModal() {
-      serverGridModal.classList.toggle('hidden');
-    }
-
-    function toggleThemeDropdown() {
-      document.getElementById('themeDropdown').classList.toggle('show');
-    }
-
-    window.onclick = function(e) {
-      if (!e.target.closest('.nav-actions')) {
-        document.getElementById('themeDropdown').classList.remove('show');
-      }
-    }
-
-    function setTheme(themeName) {
-      document.body.className = themeName;
-      document.querySelectorAll('.theme-option').forEach(opt => opt.classList.remove('active'));
-      event.currentTarget.classList.add('active');
-      document.getElementById('themeDropdown').classList.remove('show');
-    }
-
-    function toggleInstructions() {
-      const content = document.getElementById('instructionContent');
-      const arrow = document.getElementById('instructionArrow');
-      content.classList.toggle('hidden');
-      arrow.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
-    }
+    // Direct Katabump Backend URL
+    const BACKEND_URL = "http://145.239.65.119:20214";
 
     function copyCode() {
       const codeText = document.getElementById('codeDisplay').innerText;
-      const copyBtn = document.getElementById('copyBtnText');
       navigator.clipboard.writeText(codeText).then(() => {
-        copyBtn.innerHTML = `<i class="fa-solid fa-check"></i> Copied Successfully!`;
-        setTimeout(() => {
-          copyBtn.innerHTML = `<i class="fa-solid fa-copy"></i> Copy Code`;
-        }, 2000);
+        alert('Code copied successfully!');
       });
     }
-
-    // Real-time backend active user fetch via reliable proxy endpoints
-    async function fetchActiveUsers() {
-      try {
-        let targetUrl = `${selectedServerUrl}/active-users`;
-        let proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
-        let response = await fetch(proxyUrl);
-        let data = await response.json();
-        
-        if(data && typeof data.count !== 'undefined') {
-          servers[activeServerNum - 1].users = data.count;
-          activeServerText.innerText = `${data.count} Active Users`;
-        }
-      } catch (error) {
-        servers[activeServerNum - 1].users = 0;
-        activeServerText.innerText = `0 Active Users`;
-      }
-    }
-
-    setInterval(fetchActiveUsers, 5000);
 
     async function getPairingCode() {
       const phone = document.getElementById('phoneNumber').value.trim();
@@ -697,30 +200,31 @@
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating Code...`;
 
       try {
-        let targetUrl = `${selectedServerUrl}/pair/${phone}`;
+        // Direct fetch request to Katabump backend via CORS proxy
+        let targetUrl = `${BACKEND_URL}/pair/${phone}`;
         let proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
         let response = await fetch(proxyUrl);
         let data = await response.json();
 
-        if (data && (data.ok || data.code)) {
-          codeDisplay.innerText = data.code || data.pairingCode || 'SUCCESS';
+        if (data && (data.ok || data.code || data.pairingCode)) {
+          codeDisplay.innerText = data.code || data.pairingCode;
           resultBox.classList.remove('hidden');
         } else {
-          alert(data.error || 'Failed to generate pairing code from server!');
+          alert(data.error || 'Failed to generate code from server!');
         }
       } catch (error) {
         try {
-          // Secondary fallback fetch directly via api endpoint route
-          let fallbackRes = await fetch(`${selectedServerUrl}/pair?phone=${phone}`);
-          let fallbackData = await fallbackRes.json();
-          if (fallbackData && (fallbackData.ok || fallbackData.code)) {
-            codeDisplay.innerText = fallbackData.code || fallbackData.pairingCode || 'SUCCESS';
+          // Alternative fallback endpoint check
+          let res = await fetch(`${BACKEND_URL}/pair?phone=${phone}`);
+          let data = await res.json();
+          if (data && (data.ok || data.code || data.pairingCode)) {
+            codeDisplay.innerText = data.code || data.pairingCode;
             resultBox.classList.remove('hidden');
           } else {
-            alert('Backend connection error! Please verify Katabump server status.');
+            alert('Server error! Check if your bot is online on Katabump.');
           }
         } catch (err) {
-          alert('Failed to connect with Katabump backend server. Please check if your bot is running on Katabump!');
+          alert('Connection failed! Katabump server is not responding.');
         }
       } finally {
         btn.disabled = false;
