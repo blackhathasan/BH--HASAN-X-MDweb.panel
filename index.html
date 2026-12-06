@@ -578,7 +578,7 @@
       }
     }
 
-    // Katadump backend server URL integrated with CORS Proxy for Vercel HTTPS
+    // Katadump backend server URL integrated with Reliable CORS Proxy
     let selectedServerUrl = "http://145.239.65.119:20214";
     let activeServerNum = 1;
 
@@ -662,11 +662,11 @@
       });
     }
 
-    // Real-time backend active user fetch via CORS Proxy
+    // Real-time backend active user fetch via corsproxy.io
     async function fetchActiveUsers() {
       try {
         let targetUrl = `${selectedServerUrl}/active-users`;
-        let proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
+        let proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
         let response = await fetch(proxyUrl);
         let data = await response.json();
         
@@ -698,7 +698,7 @@
 
       try {
         let targetUrl = `${selectedServerUrl}/pair/${phone}`;
-        let proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
+        let proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
         let response = await fetch(proxyUrl);
         let data = await response.json();
 
