@@ -4,184 +4,87 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
   <title>BH-HASAN X-MD | Official Pairing & Community Center</title>
-  <meta name="description" content="BH-HASAN X-MD captures every WhatsApp lead automatically and follows up instantly, boosting conversion.">
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root, body.theme-dark {
-      --bg-body: #000000;
-      --bg-card: rgba(15, 15, 20, 0.95);
-      --bg-card-border: rgba(255, 255, 255, 0.08);
-      --bg-input: rgba(255, 255, 255, 0.03);
-      --bg-input-focus: rgba(59, 130, 246, 0.1);
-      --bg-server-info: rgba(59, 130, 246, 0.08);
-      --bg-server-info-border: rgba(59, 130, 246, 0.25);
-      --bg-server-option: rgba(255, 255, 255, 0.03);
-      --bg-server-option-border: rgba(255, 255, 255, 0.06);
-      --bg-server-selection: rgba(10, 10, 15, 0.98);
-      --bg-code-box: rgba(0, 0, 0, 0.6);
-      --bg-code-box-border: rgba(255, 255, 255, 0.08);
-      --bg-copy-btn: rgba(255, 255, 255, 0.05);
-      --bg-copy-btn-border: rgba(255, 255, 255, 0.15);
-      --bg-faq: rgba(255, 255, 255, 0.02);
-      --bg-faq-border: rgba(255, 255, 255, 0.06);
-      --text-primary: #ffffff;
-      --text-secondary: rgba(255, 255, 255, 0.85);
-      --text-muted: rgba(255, 255, 255, 0.55);
-      --text-dim: rgba(255, 255, 255, 0.45);
-      --text-faint: rgba(255, 255, 255, 0.35);
-      --accent-1: #3b82f6;
-      --accent-2: #2563eb;
-      --accent-success: #00d4aa;
-      --input-border: rgba(255, 255, 255, 0.08);
-      --card-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
-      --footer-border: rgba(255, 255, 255, 0.08);
-      --orb-opacity: 0.15;
-      --navbar-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-      --code-color: #00d4aa;
-      --active-dot: #00d4aa;
-      --verified: #1d9bf0;
-    }
-    body.theme-original {
-      --bg-body: #0a0a0f;
-      --bg-card: rgba(20, 20, 30, 0.75);
-      --bg-card-border: rgba(255, 255, 255, 0.12);
-      --bg-input: rgba(255, 255, 255, 0.05);
-      --bg-input-focus: rgba(255, 255, 255, 0.08);
-      --bg-server-info: rgba(102, 126, 234, 0.12);
-      --bg-server-info-border: rgba(102, 126, 234, 0.35);
-      --bg-server-option: rgba(255, 255, 255, 0.06);
-      --bg-server-option-border: rgba(255, 255, 255, 0.1);
-      --bg-server-selection: rgba(15, 15, 25, 0.95);
-      --bg-code-box: rgba(0, 0, 0, 0.4);
-      --bg-code-box-border: rgba(255, 255, 255, 0.1);
-      --bg-copy-btn: rgba(255, 255, 255, 0.1);
-      --bg-copy-btn-border: rgba(255, 255, 255, 0.2);
-      --bg-faq: rgba(255, 255, 255, 0.03);
-      --bg-faq-border: rgba(255, 255, 255, 0.08);
-      --text-primary: #ffffff;
-      --text-secondary: rgba(255, 255, 255, 0.85);
-      --text-muted: rgba(255, 255, 255, 0.6);
-      --text-dim: rgba(255, 255, 255, 0.5);
-      --text-faint: rgba(255, 255, 255, 0.4);
-      --accent-1: #667eea;
-      --accent-2: #764ba2;
-      --accent-success: #00d4aa;
-      --input-border: rgba(255, 255, 255, 0.1);
-      --card-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
-      --footer-border: rgba(255, 255, 255, 0.1);
-      --orb-opacity: 0.3;
-      --navbar-shadow: 0 4px 20px rgba(0,0,0,0.15);
-      --code-color: #00d4aa;
-      --active-dot: #00d4aa;
-      --verified: #1d9bf0;
-    }
     body {
       font-family: 'Poppins', sans-serif;
-      background: var(--bg-body);
-      color: var(--text-primary);
+      background: #0a0a0f;
+      color: #ffffff;
       min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-    .bg-gradient {
-      position: fixed; width: 100%; height: 100%;
-      background: radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.15) 0%, transparent 60%),
-                  radial-gradient(circle at 70% 70%, rgba(118, 75, 162, 0.15) 0%, transparent 60%),
-                  var(--bg-body);
-      z-index: 0;
-    }
-    .container {
-      position: relative; z-index: 10; min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center;
-      padding: 104px 20px 50px 20px; gap: 24px; max-width: 520px; margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
     .card {
-      width: 100%; background: var(--bg-card);
-      backdrop-filter: blur(20px); border: 1px solid var(--bg-card-border);
-      border-radius: 28px; padding: 34px 28px; box-shadow: var(--card-shadow);
+      width: 100%;
+      max-width: 450px;
+      background: rgba(20, 20, 30, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
+      text-align: center;
     }
-    .header { text-align: center; margin-bottom: 20px; }
-    .title {
-      font-size: 25px; font-weight: 700; margin-bottom: 5px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .subtitle { font-size: 13px; color: var(--text-muted); }
-    .input-group { margin-bottom: 20px; }
-    .input-label { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px; }
-    .phone-input-wrapper {
-      display: flex; align-items: center; background: var(--bg-input);
-      border: 1px solid var(--input-border); border-radius: 14px; padding: 4px 14px;
-    }
-    .phone-prefix { color: var(--text-muted); font-size: 15px; font-family: monospace; margin-right: 6px; font-weight: 600; }
-    .phone-input {
-      width: 100%; background: transparent; border: none; color: var(--text-primary);
-      font-size: 15px; font-family: monospace; padding: 10px 0; outline: none;
-    }
-    .generate-btn {
-      width: 100%; background: linear-gradient(135deg, #667eea, #764ba2); color: white;
-      border: none; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 600;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .result-box {
-      background: var(--bg-code-box); border: 1px solid var(--bg-code-box-border);
-      border-radius: 16px; padding: 16px; margin-top: 20px; text-align: center;
-    }
-    .code-display {
-      font-size: 24px; font-family: monospace; font-weight: 700; color: var(--code-color);
-      letter-spacing: 3px; background: var(--bg-input); padding: 12px; border-radius: 10px;
-      margin-bottom: 12px; user-select: all;
-    }
-    .copy-btn {
-      width: 100%; background: var(--bg-copy-btn); border: 1px solid var(--bg-copy-btn-border);
-      color: var(--text-primary); padding: 11px; border-radius: 11px; font-size: 12px; font-weight: 600;
-      cursor: pointer;
-    }
+    .logo-container { width: 80px; height: 80px; margin: 0 auto 15px; position: relative; }
+    .logo { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.2); }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    .title { font-size: 24px; font-weight: 700; margin-bottom: 5px; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { font-size: 13px; color: rgba(255, 255, 255, 0.6); margin-bottom: 20px; }
+    .input-group { text-align: left; margin-bottom: 20px; }
+    .input-label { display: block; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.7); text-transform: uppercase; margin-bottom: 8px; }
+    .phone-input-wrapper { display: flex; align-items: center; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 4px 14px; }
+    .phone-prefix { color: rgba(255, 255, 255, 0.6); font-size: 15px; font-family: monospace; margin-right: 6px; }
+    .phone-input { width: 100%; background: transparent; border: none; color: #fff; font-size: 15px; font-family: monospace; padding: 10px 0; outline: none; }
+    .generate-btn { width: 100%; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.25s; }
+    .generate-btn:hover { opacity: 0.9; }
+    .result-box { background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 16px; margin-top: 20px; }
+    .code-display { font-size: 26px; font-family: monospace; font-weight: 700; color: #00d4aa; letter-spacing: 3px; margin-bottom: 12px; user-select: all; }
+    .copy-btn { width: 100%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 11px; border-radius: 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .hidden { display: none !important; }
   </style>
 </head>
-<body class="theme-original">
-  <div class="bg-gradient"></div>
-  <div class="container">
-    <div class="card">
-      <div class="header">
-        <h1 class="title">Generate Pairing Code</h1>
-        <p class="subtitle">Enter your WhatsApp number to get pairing code.</p>
-      </div>
+<body>
 
-      <div class="input-group">
-        <label class="input-label">WhatsApp Number</label>
-        <div class="phone-input-wrapper">
-          <span class="phone-prefix">+</span>
-          <input type="tel" id="phoneNumber" class="phone-input" placeholder="88017XXXXXXXX">
-        </div>
+  <div class="card">
+    <div class="logo-container">
+      <div class="logo">
+        <img src="https://res.cloudinary.com/dqqyvozdw/image/upload/v1796407933/nrx2w8sedb27vl1byd8y.png" alt="Logo">
       </div>
+    </div>
+    <h1 class="title">BH-HASAN X-MD</h1>
+    <p class="subtitle">Generate WhatsApp Pairing Code</p>
 
-      <button class="generate-btn" onclick="getPairingCode()" id="submitBtn">
-        <i class="fa-solid fa-key"></i> Generate Pair Code
+    <div class="input-group">
+      <label class="input-label">WhatsApp Number</label>
+      <div class="phone-input-wrapper">
+        <span class="phone-prefix">+</span>
+        <input type="tel" id="phoneNumber" class="phone-input" placeholder="88017XXXXXXXX">
+      </div>
+    </div>
+
+    <button class="generate-btn" onclick="getPairingCode()" id="submitBtn">
+      <i class="fa-solid fa-key"></i> Generate Pair Code
+    </button>
+
+    <div id="resultBox" class="result-box hidden">
+      <div class="code-display" id="codeDisplay">--------</div>
+      <button class="copy-btn" onclick="copyCode()">
+        <i class="fa-solid fa-copy"></i> Copy Code
       </button>
-
-      <div id="resultBox" class="result-box hidden">
-        <div class="code-display" id="codeDisplay">--------</div>
-        <button class="copy-btn" onclick="copyCode()" id="copyBtnText">
-          <i class="fa-solid fa-copy"></i> Copy Code
-        </button>
-      </div>
     </div>
   </div>
 
   <script>
-    // Direct Katabump Backend URL
     const BACKEND_URL = "http://145.239.65.119:20214";
 
     function copyCode() {
       const codeText = document.getElementById('codeDisplay').innerText;
       navigator.clipboard.writeText(codeText).then(() => {
-        alert('Code copied successfully!');
+        alert('Pairing code copied successfully!');
       });
     }
 
@@ -197,34 +100,32 @@
       }
 
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating Code...`;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating...`;
 
       try {
-        // Direct fetch request to Katabump backend via CORS proxy
         let targetUrl = `${BACKEND_URL}/pair/${phone}`;
         let proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
         let response = await fetch(proxyUrl);
         let data = await response.json();
 
-        if (data && (data.ok || data.code || data.pairingCode)) {
-          codeDisplay.innerText = data.code || data.pairingCode;
+        if (data && (data.code || data.pairingCode || data.ok)) {
+          codeDisplay.innerText = data.code || data.pairingCode || "SUCCESS";
           resultBox.classList.remove('hidden');
         } else {
           alert(data.error || 'Failed to generate code from server!');
         }
       } catch (error) {
         try {
-          // Alternative fallback endpoint check
           let res = await fetch(`${BACKEND_URL}/pair?phone=${phone}`);
           let data = await res.json();
-          if (data && (data.ok || data.code || data.pairingCode)) {
-            codeDisplay.innerText = data.code || data.pairingCode;
+          if (data && (data.code || data.pairingCode || data.ok)) {
+            codeDisplay.innerText = data.code || data.pairingCode || "SUCCESS";
             resultBox.classList.remove('hidden');
           } else {
-            alert('Server error! Check if your bot is online on Katabump.');
+            alert('Server error! Check if your bot is running on Katabump.');
           }
         } catch (err) {
-          alert('Connection failed! Katabump server is not responding.');
+          alert('Connection failed! Katabump backend is unreachable.');
         }
       } finally {
         btn.disabled = false;
