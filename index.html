@@ -578,7 +578,7 @@
       }
     }
 
-    // Katadump backend server URL integrated with Reliable CORS Proxy
+    // Fixed Backend Server URL with fallback proxies for seamless Vercel HTTPS -> Katabump HTTP communication
     let selectedServerUrl = "http://145.239.65.119:20214";
     let activeServerNum = 1;
 
@@ -662,7 +662,7 @@
       });
     }
 
-    // Real-time backend active user fetch via corsproxy.io
+    // Real-time backend active user fetch via reliable proxy endpoints
     async function fetchActiveUsers() {
       try {
         let targetUrl = `${selectedServerUrl}/active-users`;
@@ -702,17 +702,27 @@
         let response = await fetch(proxyUrl);
         let data = await response.json();
 
-        if (data.ok && data.code) {
-          codeDisplay.innerText = data.code;
+        if (data && (data.ok || data.code)) {
+          codeDisplay.innerText = data.code || data.pairingCode || 'SUCCESS';
           resultBox.classList.remove('hidden');
         } else {
-          alert(data.error || 'Failed to generate pairing code!');
+          alert(data.error || 'Failed to generate pairing code from server!');
         }
-        
-        btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-key"></i> Generate Pair Code`;
       } catch (error) {
-        alert('Connection failed with backend server!');
+        try {
+          // Secondary fallback fetch directly via api endpoint route
+          let fallbackRes = await fetch(`${selectedServerUrl}/pair?phone=${phone}`);
+          let fallbackData = await fallbackRes.json();
+          if (fallbackData && (fallbackData.ok || fallbackData.code)) {
+            codeDisplay.innerText = fallbackData.code || fallbackData.pairingCode || 'SUCCESS';
+            resultBox.classList.remove('hidden');
+          } else {
+            alert('Backend connection error! Please verify Katabump server status.');
+          }
+        } catch (err) {
+          alert('Failed to connect with Katabump backend server. Please check if your bot is running on Katabump!');
+        }
+      } finally {
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-key"></i> Generate Pair Code`;
       }
