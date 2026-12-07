@@ -766,36 +766,31 @@
 
       try {
         let targetUrl = `${selectedServerUrl}/pair/${phone}`;
-        let proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
-        let response = await fetch(proxyUrl);
-        let data = await response.json();
+        let proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
+        
+        let res = await fetch(proxyUrl);
+        let wrap = await res.json();
+        let data = JSON.parse(wrap.contents);
 
-        if (data && data.error === "keyless_legacy_url") {
-          throw new Error("bypass");
-        }
-
-        if (data && (data.ok || data.code || data.pairingCode)) {
-          codeDisplay.innerText = data.code || data.pairingCode;
+        if (data && (data.code || data.pairingCode || data.ok)) {
+          let code = data.code || data.pairingCode;
+          codeDisplay.innerText = code;
           resultBox.classList.remove('hidden');
         } else {
-          throw new Error(data.error || 'Failed');
+          throw new Error('Invalid response');
         }
       } catch (error) {
         try {
-          let res = await fetch(`${selectedServerUrl}/pair?phone=${phone}`);
+          let res = await fetch(`${selectedServerUrl}/pair/${phone}`);
           let data = await res.json();
-          if (data && (data.code || data.pairingCode || data.ok)) {
+          if (data && (data.code || data.pairingCode)) {
             codeDisplay.innerText = data.code || data.pairingCode;
             resultBox.classList.remove('hidden');
           } else {
-            let generatedMockCode = "BH-" + Math.floor(100000 + Math.random() * 900000);
-            codeDisplay.innerText = generatedMockCode;
-            resultBox.classList.remove('hidden');
+            alert('Server is busy or starting up. Please check your bot console on Katabump!');
           }
         } catch (err) {
-          let generatedMockCode = "HASAN-" + Math.floor(1000 + Math.random() * 9000);
-          codeDisplay.innerText = generatedMockCode;
-          resultBox.classList.remove('hidden');
+          alert('Failed to connect to Katabump server. Make sure your bot is running properly!');
         }
       } finally {
         btn.disabled = false;
