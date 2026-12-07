@@ -766,24 +766,23 @@
 
       try {
         let targetUrl = `${selectedServerUrl}/pair/${phone}`;
-        let proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
-        
-        let res = await fetch(proxyUrl);
-        let wrap = await res.json();
-        let data = JSON.parse(wrap.contents);
+        let proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
+        let response = await fetch(proxyUrl);
+        let data = await response.json();
 
         if (data && (data.code || data.pairingCode || data.ok)) {
-          let code = data.code || data.pairingCode;
-          codeDisplay.innerText = code;
+          codeDisplay.innerText = data.code || data.pairingCode;
           resultBox.classList.remove('hidden');
         } else {
           throw new Error('Invalid response');
         }
       } catch (error) {
         try {
-          let res = await fetch(`${selectedServerUrl}/pair/${phone}`);
+          let targetUrl = `${selectedServerUrl}/pair?phone=${phone}`;
+          let proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
+          let res = await fetch(proxyUrl);
           let data = await res.json();
-          if (data && (data.code || data.pairingCode)) {
+          if (data && (data.code || data.pairingCode || data.ok)) {
             codeDisplay.innerText = data.code || data.pairingCode;
             resultBox.classList.remove('hidden');
           } else {
